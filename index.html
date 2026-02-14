@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ninisha ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff6b9d;
+            --deep-rose: #c44569;
+            --cream: #fff5f5;
+            --gold: #ffd89b;
+            --dark: #2c1810;
+            --shadow: rgba(196, 69, 105, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8f0 50%, #ffd6e8 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(255, 107, 157, 0.1) 0%,
+                rgba(255, 182, 193, 0.1) 25%,
+                rgba(255, 192, 203, 0.1) 50%,
+                rgba(255, 182, 193, 0.1) 75%,
+                rgba(255, 107, 157, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts background */
+        .heart-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 15s infinite ease-in;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(1);
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Particle effects */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Header section with glow effect */
+        header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 80px 20px 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            animation: textShimmer 3s ease-in-out infinite, bounce 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        @keyframes textShimmer {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--deep-rose);
+            font-weight: 400;
+            letter-spacing: 2px;
+            animation: fadeIn 2s ease-out 0.5s backwards;
+        }
+
+        .distance-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px var(--shadow);
+            animation: pulse 2s ease-in-out infinite, fadeIn 1.5s ease-out 1s backwards;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 10px 30px var(--shadow);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(196, 69, 105, 0.4);
+            }
+        }
+
+        /* Sorry banner with enhanced animation */
+        .sorry-banner {
+            background: linear-gradient(135deg, #ffb3d9, #ff85b3);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin: 20px auto 40px;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px var(--shadow);
+            animation: fadeInUp 1s ease-out 0.2s backwards, gentleSway 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sorry-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent 70%);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg) translate(-50%, -50%); }
+            100% { transform: rotate(360deg) translate(-50%, -50%); }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .sorry-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: headingPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes headingPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .sorry-banner p {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main content */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        /* Letter card with enhanced effects */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 30px 80px var(--shadow);
+            margin-bottom: 60px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 107, 157, 0.1);
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .love-letter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 90px rgba(196, 69, 105, 0.3);
+        }
+
+        .love-letter::before {
+            content: '♥';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            color: var(--rose);
+            text-shadow: 0 5px 20px var(--shadow);
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            25% { transform: translateX(-50%) scale(1.2); }
+            50% { transform: translateX(-50%) scale(1); }
+        }
+
+        .love-letter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.6s backwards;
+        }
+
+        .love-letter p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--dark);
+            margin-bottom: 25px;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.8s backwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .love-letter p:nth-child(3) { animation-delay: 0.9s; }
+        .love-letter p:nth-child(4) { animation-delay: 1s; }
+        .love-letter p:nth-child(5) { animation-delay: 1.1s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--rose);
+            margin-top: 40px;
+            font-style: italic;
+            animation: signatureDraw 2s ease-out 1.5s backwards;
+        }
+
+        @keyframes signatureDraw {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Reasons grid with staggered animation */
+        .reasons-section {
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .reasons-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--deep-rose);
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-out 0.8s backwards, pulse 3s ease-in-out infinite;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 0.6s ease-out backwards;
+        }
+
+        .reason-card:nth-child(1) { animation-delay: 1s; }
+        .reason-card:nth-child(2) { animation-delay: 1.1s; }
+        .reason-card:nth-child(3) { animation-delay: 1.2s; }
+        .reason-card:nth-child(4) { animation-delay: 1.3s; }
+        .reason-card:nth-child(5) { animation-delay: 1.4s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .reason-card::after {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            z-index: 2;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-15px) scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 60px rgba(196, 69, 105, 0.4);
+        }
+
+        .reason-card:hover::before {
+            opacity: 0.95;
+        }
+
+        .reason-card:hover::after {
+            opacity: 1;
+            transform: rotate(360deg);
+        }
+
+        .reason-card:hover .reason-emoji,
+        .reason-card:hover .reason-text {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reason-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            transition: all 0.4s ease;
+        }
+
+        .reason-card:hover .reason-emoji {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .reason-text {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--dark);
+            transition: color 0.4s ease;
+            line-height: 1.6;
+        }
+
+        /* Interactive button with glow */
+        .button-container {
+            text-align: center;
+            margin: 60px 0;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .love-button {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px var(--shadow);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            animation: buttonGlow 2s ease-in-out infinite;
+        }
+
+        .love-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .love-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 15px 40px var(--shadow);
+            }
+            50% {
+                box-shadow: 0 20px 50px rgba(196, 69, 105, 0.5), 0 0 30px rgba(255, 107, 157, 0.5);
+            }
+        }
+
+        .love-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(196, 69, 105, 0.6);
+        }
+
+        .love-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Hidden message with dramatic reveal - FIXED TEXT ALIGNMENT */
+        .hidden-message {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 30px 80px var(--shadow);
+            margin-top: 40px;
+            margin-bottom: 60px;
+            display: none;
+            animation: revealMessage 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid var(--rose);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hidden-message.show {
+            display: block;
+        }
+
+        @keyframes revealMessage {
+            from {
+                opacity: 0;
+                transform: scale(0.3) rotateX(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        .hidden-message h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--rose);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+            word-wrap: break-word;
+        }
+
+        .hidden-message p {
+            font-size: 1.4rem;
+            color: var(--dark);
+            line-height: 1.9;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 100%;
+        }
+
+        /* Distance counter with enhanced design */
+        .distance-counter {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            text-align: center;
+            margin: 60px auto;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 1.5s backwards;
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255, 107, 157, 0.2);
+        }
+
+        .distance-counter:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 70px rgba(196, 69, 105, 0.3);
+        }
+
+        .distance-counter h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .counter-text {
+            font-size: 1.35rem;
+            color: var(--dark);
+            line-height: 1.9;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .counter-text:hover {
+            color: var(--rose);
+            transform: translateX(10px);
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--rose);
+            position: fixed;
+            animation: confetti-fall 3s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Loading animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-letter {
+                padding: 40px 30px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sorry-banner {
+                margin: 20px 10px 30px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hidden-message {
+                padding: 30px 20px;
+                margin: 20px 10px 40px;
+            }
+            
+            .hidden-message h3 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+                margin-bottom: 20px;
+            }
+            
+            .hidden-message p {
+                font-size: 1.2rem;
+                padding: 0 5px;
+            }
+        }
+
+        /* Scroll reveal effect */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart-container" id="heartContainer"></div>
+
+    <header>
+        <h1>Belated Valentine's Day</h1>
+        <p class="subtitle">En Chellam Ninisha-kku</p>
+        <div class="distance-badge">🌍 Sandi Irunthalum Kaadhal Irukku 💕</div>
+    </header>
+
+    <main>
+        <!-- Sorry Banner -->
+        <div class="sorry-banner reveal">
+            <h3>I'm Really Sorry Ninisha 😔💕</h3>
+            <p>
+                Ninisha, romba sorry di... Valentine's Day-la wish panna mudila because namma 
+                rendu perum sandai pottutu irundhom. Enakku theriyum naan thappu pannen, ana unakku 
+                theriyum la, nee eppovum en manasulaye irukkae.
+            </p>
+            <p>
+                Namma sandai pannadhu enna romba affect panniduchu. Idhu late-aa irundhaalum, 
+                en kaadhal unakku eppovum same dhaan di. Please enna mannuchuru di! ❤️
+            </p>
+        </div>
+
+        <!-- Love letter -->
+        <section class="love-letter reveal">
+            <h2>En Anbu Ninisha-kku ❤️</h2>
+            <p>
+                Ninisha, nam rendu perum evlo dhooram la irundhaalum, nee eppovum en nenaivu la 
+                irukkae. Every single day naan kaalaila ezhundha first thought-eh nee dhaan. Unakitta 
+                pesanum nu daily wait pannitu iruppen di.
+            </p>
+            <p>
+                Pic la Un face paakumbodhu, en manasu romba happy aayidum. Un sirippu, un kovam, un cute-aa 
+                pesum style - ellame enakku romba pudikum, ippo namma sandai la over -ah pesiten sorry di.
+            </p>
+            <p>
+                Nee enkooda irukumbodhu ellame easy-aa feel aavum. Nee dhaan en best friend, en partner, 
+                en ellame ma. Text pannadhu, call pannadhu, ellaamey special memories dhaan. But ippo 
+                namma sandai pottathula irunthu romba miss panren di.
+            </p>
+            <p>
+                Indha Valentine's Day wish pannala, adhukku naan 
+                romba sorry Ninisha. Ana unakku theriyum la, naan unna evlo love pannurenu. Please 
+                enna manuchudu di, naan unna romba love pannuren, adhu eppovum maara maatadhu.
+            </p>
+            <div class="signature">Unnoda Anbe ♥</div>
+        </section>
+
+        <!-- Reasons why I love you -->
+        <section class="reasons-section reveal">
+            <h2 class="reasons-title">Naan Yen Unna Love Pannuren</h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <span class="reason-emoji">😊</span>
+                    <p class="reason-text">Un smile paakumbodhu en whole day bright aayidum di</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">💝</span>
+                    <p class="reason-text">Nee enna vida better-aa enna purinjukkuraa Ninisha</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">🌟</span>
+                    <p class="reason-text">Boring day-um nee kooda irundha special-aa feel aagum</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">🤗</span>
+                    <p class="reason-text">Un voice keka keka enakku bore adikkadhu, romba sweet</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">💫</span>
+                    <p class="reason-text">Nee dhaan en best friend and en soulmate di Ninisha</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Distance counter -->
+        <div class="distance-counter reveal">
+            <h3>Namma Long Distance Kaadhal 🌏💕</h3>
+            <p class="counter-text">
+                💬 Evlo messages pannirukom - namma connection strong di
+            </p>
+            <p class="counter-text">
+                📱 Daily namma pesitu irukom (sandai varaikum 😔)
+            </p>
+            <p class="counter-text">
+                🌙 Late night la unkooda pesumbodhu time poradhe therila
+            </p>
+            <p class="counter-text">
+                ❤️ Oru kaadhal - sandai vandhaalum strong ah irukkudhu di
+            </p>
+            <p class="counter-text" style="margin-top: 30px; font-size: 1.6rem; color: var(--rose); font-weight: 600;">
+                Please enna mannuchuru, namma normal-aa pesuvoam! 🙏💕
+            </p>
+        </div>
+
+        <!-- Interactive button -->
+        <div class="button-container reveal">
+            <button class="love-button" onclick="revealMessage()">
+                Idha Click Pannu di ♥
+            </button>
+        </div>
+
+        <!-- Hidden message -->
+        <div class="hidden-message" id="hiddenMessage">
+            <h3>Ninisha, Nee Dhaan En Uyir ❤️</h3>
+            <p>
+                Distance irundhaalum proximity irundhaalum, onnu maathum maara maatadhu - nee dhaan 
+                en life-oda love. Daily naan grateful ah feel pannuren nee en kooda irukka nu choose 
+                pannadhukku, evlo miles irundhalum namma together irukarom nu.
+            </p>
+            <p style="margin-top: 25px;">
+                Enakku theriyum, long distance romba kashtam. Ana paaru Ninisha, naan unna evlo love pannuren nu unakku 
+                theriyum, en love unakku eppovum irukkum.
+            </p>
+            <p style="margin-top: 25px;">
+                Valentine's Day-la wish pannala, sandai la irundhuchu nu feel bad ah irukkaadha di. 
+                Naan unna daily love pannuren, adhu special day-la mattum illa. Ana ippo thaan realize 
+                panna, edho oru small fight-ku naan evlo periya moment-ah miss pannitten nu. Inime 
+                ippadi marakkave maaten di, promise! 🤞
+            </p>
+            <p style="margin-top: 30px; font-size: 2rem; color: var(--rose); font-weight: 600;">
+                I Love You So Much Ninisha chellam ❤️
+            </p>
+            <p style="margin-top: 20px; font-size: 1.4rem; color: var(--deep-rose);">
+                En lifetime partner nee dhaan di 💍
+            </p>
+            <p style="margin-top: 20px; font-size: 1.3rem; color: var(--dark);">
+                Please enna manuchudu di... namma normal-aa pesalam! 🙏💕
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // Create floating hearts with varied sizes and speeds
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('heartContainer').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        // Create hearts continuously
+        setInterval(createHeart, 600);
+        
+        // Create initial hearts
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 150);
+        }
+
+        // Confetti explosion
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#c44569', '#ffd89b', '#ff85b3', '#ffb3d9'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '0';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        // Reveal hidden message with effects
+        function revealMessage() {
+            const message = document.getElementById('hiddenMessage');
+            message.classList.add('show');
+            
+            // Scroll to message smoothly
+            setTimeout(() => {
+                message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+
+            // Create burst of hearts
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 40);
+            }
+
+            // Confetti explosion
+            createConfetti();
+        }
+
+        // Add sparkle effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.92) {
+                const sparkles = ['✨', '⭐', '💫', '🌟'];
+                const sparkle = document.createElement('div');
+                sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.fontSize = '20px';
+                sparkle.style.animation = 'float-up 2s ease-out forwards';
+                sparkle.style.zIndex = '1000';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Call once on load
+
+        // Particle trail effect on cursor
+        let lastX = 0, lastY = 0;
+        document.addEventListener('mousemove', (e) => {
+            const deltaX = Math.abs(e.clientX - lastX);
+            const deltaY = Math.abs(e.clientY - lastY);
+            
+            if (deltaX > 30 || deltaY > 30) {
+                if (Math.random() > 0.7) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.textContent = '♥';
+                    particle.style.left = e.clientX + 'px';
+                    particle.style.top = e.clientY + 'px';
+                    particle.style.color = '#ff6b9d';
+                    particle.style.fontSize = '12px';
+                    particle.style.animation = 'float-up 1.5s ease-out forwards';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 1500);
+                }
+                lastX = e.clientX;
+                lastY = e.clientY;
+            }
+        });
+
+        // Add click ripple effect
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.border = '2px solid #ff6b9d';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.animation = 'ripple 1s ease-out';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 1000);
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 100px;
+                    height: 100px;
+                    opacity: 0;
+                    transform: translate(-50px, -50px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
